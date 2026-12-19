@@ -1,0 +1,5 @@
+Sacar serial y hash del equipo con los siguientes comando:
+powershell -executionpolicy bypass
+Install-Script -Name Get-WindowsAutopilotInfo -Force
+Get-WindowsAutopilotInfo.ps1 -OutputFile C:\AutopilotHWID.csv ( reemplazar el nombre  por el serial del equipo ej: AutopilotHWID-S34E30RR.csv) 
+y sacar el archivo que se crea en el disco C.
