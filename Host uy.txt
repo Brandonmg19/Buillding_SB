@@ -1,0 +1,80 @@
+# Copyright (c) 1993-2009 Microsoft Corp.
+#
+# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.
+#
+# This file contains the mappings of IP addresses to host names. Each
+# entry should be kept on an individual line. The IP address should
+# be placed in the first column followed by the corresponding host name.
+# The IP address and the host name should be separated by at least one
+# space.
+#
+# Additionally, comments (such as these) may be inserted on individual
+# lines or following the machine name denoted by a '#' symbol.
+#
+# For example:
+#
+#      102.54.94.97     rhino.acme.com          # source server
+#       38.25.63.10     x.acme.com              # x client host
+ 
+# localhost name resolution is handled within DNS itself.
+#	127.0.0.1       localhost
+#	::1             localhost
+10.24.132.96	MUYVAPP162
+10.24.132.101	MUYVAPP157
+10.24.132.95	MUYVAPP161
+10.24.132.98	MUYVAPP164
+10.24.132.100	MUYVAPP156
+10.24.132.103	MUYVAPP159
+10.24.132.97	MUYVAPP163
+10.24.132.95	MUYVAPP161
+10.24.132.96	MUYVAPP162
+10.24.132.102	MUYVAPP158
+10.24.132.100	MUYVAPP156
+10.24.132.101	MUYVAPP157
+10.24.132.96	MUYVAPP162
+10.24.132.99	MUYVAPP165
+10.24.132.95	MUYVAPP161
+10.24.132.101	MUYVAPP157
+10.24.132.100	MUYVAPP156
+10.24.132.84	muyvdbp017
+10.24.132.85	muyvapp106
+10.24.132.84	muyvdbp017
+10.24.132.85	muyvapp106
+10.24.132.86	muyvapp017
+10.24.132.87	muyvapp108
+10.24.132.88	muyvapp109
+10.24.132.91	muysapp055
+10.85.12.184    uy-tigovoice.tigo.net.bo
+148.227.167.30	www.tigo.com.uy
+ 
+# Bloquear WhatsApp
+0.0.0.0 web.whatsapp.com
+0.0.0.0 www.whatsapp.com
+0.0.0.0 whatsapp.com
+0.0.0.0 cdn.whatsapp.com
+0.0.0.0 static.whatsapp.com
+0.0.0.0 api.whatsapp.com
+0.0.0.0 chat.whatsapp.com
+0.0.0.0 scontent.whatsapp.net
+0.0.0.0 web.whatsapp.org
+0.0.0.0 connectivitycheck.whatsapp.com
+0.0.0.0 g.whatsapp.net
+ 
+# Bloqueo de ChatGPT (OpenAI)
+0.0.0.0 chatgpt.com
+0.0.0.0 ://chatgpt.com
+0.0.0.0 ://openai.com
+0.0.0.0 openai.com
+0.0.0.0 ://openai.com
+0.0.0.0 ://openai.com
+0.0.0.0 ://openai.com
+0.0.0.0 oaistatic.com
+0.0.0.0 oaiusercontent.com
+0.0.0.0 ://oaistatic.com
+ 
+# Bloqueo de Gemini
+0.0.0.0 gemini.google.com
+0.0.0.0 bard.google.com
+0.0.0.0 generativeai.google.com
+0.0.0.0 alcott-pa.clients6.google.com
+0.0.0.0 play.googleapis.com
