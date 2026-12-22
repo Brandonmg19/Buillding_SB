@@ -1,0 +1,50 @@
+# Copyright (c) 1993-2009 Microsoft Corp.
+#
+# This is a sample HOSTS file used by Microsoft TCP/IP for Windows.
+#
+# This file contains the mappings of IP addresses to host names. Each
+# entry should be kept on an individual line. The IP address should
+# be placed in the first column followed by the corresponding host name.
+# The IP address and the host name should be separated by at least one
+# space.
+#
+# Additionally, comments (such as these) may be inserted on individual
+# lines or following the machine name denoted by a '#' symbol.
+#
+# For example:
+#
+#      102.54.94.97     rhino.acme.com          # source server
+#       38.25.63.10     x.acme.com              # x client host
+ 
+# localhost name resolution is handled within DNS itself.
+#	127.0.0.1       localhost
+#	::1             localhost
+ 
+10.87.255.129 bccsweb.tigo.net.bo
+10.87.255.101 activador.tigo.net.bo
+10.87.255.143 bocapp.tigo.net.bo
+10.87.255.103 10.87.255.103
+10.18.3.10 avacms.tigo.net.bo
+10.87.255.144 doblecarga.tigo.net.bo
+10.87.255.106 webadmin-mts.tigo.net.bo
+10.87.255.107 otrs.tigo.net.bo
+10.87.255.108 planificate.tigo.com.bo
+10.87.255.109 webpush.tigo.net.bo
+10.87.255.111 webtigostar.tigo.net.bo
+10.87.255.112 jbss64prd.tigo.net.bo
+10.87.255.113 webventas.tigo.net.bo
+10.87.255.119 portagtw.tigo.net.bo
+10.87.255.115 krakenciclosprd.tigo.net.bo
+10.87.255.113 webventas.tigo.net.bo
+10.87.255.116 webtigomoney
+10.87.255.116 webtigomoney.tigo.net.bo
+10.87.255.117 homestore.tigo.net.bo
+10.87.255.118 snc.tigo.net.bo
+10.87.255.148 viafirma.tigo.net.bo
+10.87.255.121 qrsoporte.tigo.net.bo
+10.18.2.50 avaws.tigo.net.bo
+10.18.2.57 avacsw.tigo.net.bo
+10.18.2.17 avawfo.tigo.net.bo
+10.87.255.145	tigofi.tigo.net.bo
+10.87.255.146	derivcontactos.tigo.net.bo
+10.87.255.147	syshelpprdapp
