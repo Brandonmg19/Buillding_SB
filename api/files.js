@@ -12,7 +12,9 @@ export default async function handler(req, res) {
   }
 
   let url;
-  if (action === "commits") {
+  if (action === "releases") {
+    url = `https://api.github.com/repos/${REPO}/releases?per_page=100`;
+  } else if (action === "commits") {
     url = `https://api.github.com/repos/${REPO}/commits?per_page=1`;
   } else {
     const cleanPath = path
