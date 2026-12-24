@@ -5,7 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <title>Portal IT — Buillding_SB</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' fill='white' text-anchor='middle'%3ESB%3C/text%3E%3C/svg%3E">
+  <!-- Iconos de la página (favicon, iOS y Android) -->
+  <link rel="icon" href="icons/favicon.ico" sizes="32x32">
+  <link rel="icon" href="icons/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="icons/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="icons/site.webmanifest">
+  <meta name="theme-color" content="#0b1019">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -191,15 +198,9 @@
       width: 48px;
       height: 48px;
       border-radius: 14px;
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: -0.02em;
-      box-shadow: 0 10px 26px -8px rgba(59, 130, 246, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      display: block;
       flex-shrink: 0;
+      filter: drop-shadow(0 10px 18px rgba(59, 130, 246, 0.42));
     }
 
     .auth-brand h2 {
@@ -367,15 +368,9 @@
       width: 40px;
       height: 40px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #3b82f6, #6366f1);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 0.95rem;
-      letter-spacing: -0.02em;
-      box-shadow: 0 8px 20px -8px rgba(59, 130, 246, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      display: block;
       flex-shrink: 0;
+      filter: drop-shadow(0 8px 16px rgba(59, 130, 246, 0.4));
     }
 
     .brand-text { min-width: 0; }
@@ -1228,7 +1223,7 @@
   <div id="authOverlay" class="auth-overlay">
     <div class="auth-card">
       <div class="auth-brand">
-        <div class="auth-logo">SB</div>
+        <img class="auth-logo" src="icons/favicon.svg" alt="Buillding_SB" width="48" height="48">
         <div>
           <h2>Portal IT</h2>
           <p>Buillding_SB — Recursos de soporte técnico</p>
@@ -1259,7 +1254,7 @@
 
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
-        <div class="brand-logo">SB</div>
+        <img class="brand-logo" src="icons/favicon.svg" alt="Buillding_SB" width="40" height="40">
         <div class="brand-text">
           <h1>Buillding_SB</h1>
           <span><span class="status-dot"></span> Portal seguro activo</span>
@@ -1463,7 +1458,7 @@
 
   <script>
     // ==================== CONFIGURACIÓN ====================
-    const HIDDEN_ITEMS = ["index.html", "readme.md", ".gitignore", "api", "vercel.json"];
+    const HIDDEN_ITEMS = ["index.html", "readme.md", ".gitignore", "api", "vercel.json", "icons"];
 
     // Correo del administrador (tú)
     const ADMIN_EMAIL = "brandonmedranogarcia@gmail.com";
