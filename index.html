@@ -194,15 +194,32 @@
     }
 
     .auth-footer {
-      margin-top: 24px;
-      padding-top: 20px;
+      margin-top: 20px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
     .auth-footer b { color: var(--accent); cursor: pointer; text-decoration: underline; }
+
+    .btn-reset-auth {
+      width: 100%;
+      padding: 8px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-reset-auth:hover { border-color: var(--danger); color: var(--danger); }
 
     /* ================= LAYOUT ================= */
     #app { display: none; }
@@ -550,7 +567,6 @@
     .img-stage img { max-width: 100%; border-radius: 8px; }
 
     .pdf-stage { width: 100%; height: 100%; display: flex; flex-direction: column; }
-    #pdfCanvas { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
 
     .code-viewer {
       background: var(--bg-elevated);
@@ -723,7 +739,9 @@
       <button class="btn-auth" id="btnLogin">Ingresar al portal</button>
       <div class="auth-error" id="authError">Correo no autorizado. Contacta al administrador.</div>
       <div class="auth-footer">
-        Uso exclusivo para personal técnico autorizado · <b id="adminHint">¿Eres el admin?</b>
+        <div>Uso exclusivo para personal técnico autorizado</div>
+        <b id="adminHint">¿Eres el administrador?</b>
+        <button class="btn-reset-auth" id="btnResetAuth">Restablecer acceso (borrar usuarios guardados)</button>
       </div>
     </div>
   </div>
@@ -917,8 +935,14 @@
     // ==================== CONFIGURACIÓN ====================
     const HIDDEN_ITEMS = ["index.html", "readme.md", ".gitignore", "api", "vercel.json"];
 
-    // Cambia este correo por el tuyo (admin). Es el único que puede gestionar accesos.
-    const ADMIN_EMAIL = "admin@empresa.com";
+    // Correo del administrador (tú)
+    const ADMIN_EMAIL = "brandonmedranogarcia@gmail.com";
+
+    // Correos precargados que ya tendrán acceso (admin + técnicos)
+    const CORREOS_AUTORIZADOS_INICIALES = [
+      "brandonmedranogarcia@gmail.com",
+      "brandon.medrano@xtendo-it.com"
+    ];
 
     const STORAGE_TOKEN = "sb_auth_token";
     const STORAGE_EMAIL = "sb_user_email";
@@ -982,14 +1006,21 @@
     function getAuthorizedEmails() {
       try {
         const raw = localStorage.getItem(STORAGE_AUTHORIZED);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          // Siempre asegurar que los correos iniciales estén presentes
+          const merged = [...new Set([...CORREOS_AUTORIZADOS_INICIALES, ...parsed])];
+          return merged;
+        }
       } catch {}
-      return [ADMIN_EMAIL];
+      return [...CORREOS_AUTORIZADOS_INICIALES];
     }
 
     function saveAuthorizedEmails(list) {
       state.authorizedEmails = list;
       localStorage.setItem(STORAGE_AUTHORIZED, JSON.stringify(list));
+      // Debug en consola
+      console.log("[Auth] Correos autorizados:", state.authorizedEmails);
     }
 
     function isEmailAuthorized(email) {
@@ -1002,8 +1033,14 @@
 
     function login(email) {
       email = email.toLowerCase().trim();
+      if (!email) {
+        $("authError").style.display = "block";
+        return;
+      }
       if (!isEmailAuthorized(email)) {
         $("authError").style.display = "block";
+        showToast(`Correo no autorizado: ${email}`, "danger");
+        console.log("[Auth] Intento fallido:", email, "| Autorizados:", state.authorizedEmails);
         return;
       }
       $("authError").style.display = "none";
@@ -1026,7 +1063,17 @@
       $("app").style.display = "none";
       $("authOverlay").style.display = "flex";
       $("loginEmail").value = "";
+      $("authError").style.display = "none";
       showToast("Sesión cerrada");
+    }
+
+    function resetAuth() {
+      localStorage.removeItem(STORAGE_AUTHORIZED);
+      localStorage.removeItem(STORAGE_TOKEN);
+      localStorage.removeItem(STORAGE_EMAIL);
+      state.authorizedEmails = getAuthorizedEmails();
+      showToast("Acceso restablecido. Correos precargados reactivados.");
+      location.reload();
     }
 
     // ==================== METADATOS DE ARCHIVO ====================
@@ -1551,6 +1598,8 @@
       const email = localStorage.getItem(STORAGE_EMAIL);
       state.authorizedEmails = getAuthorizedEmails();
 
+      console.log("[Auth] Correos autorizados cargados:", state.authorizedEmails);
+
       if (token && email) {
         state.currentUser = email;
         state.isAdmin = isAdmin(email);
@@ -1581,13 +1630,22 @@
           }
         });
 
-        // Admin hint click (redirect to set admin email if first time)
+        // Admin hint: configura al admin y recarga para aplicar
         $("adminHint").addEventListener("click", () => {
           const newAdmin = prompt("Ingresa tu correo para configurarte como administrador:");
           if (newAdmin && newAdmin.includes("@")) {
-            const list = [newAdmin.toLowerCase().trim()];
+            const email = newAdmin.toLowerCase().trim();
+            const list = [...new Set([...CORREOS_AUTORIZADOS_INICIALES, email])];
             saveAuthorizedEmails(list);
-            showToast("Administrador configurado. Inicia sesión con ese correo.");
+            showToast("Administrador configurado. Recargando...");
+            setTimeout(() => location.reload(), 800);
+          }
+        });
+
+        // Restablecer acceso
+        $("btnResetAuth").addEventListener("click", () => {
+          if (confirm("¿Restablecer acceso? Se borrarán los usuarios guardados y se reactivarán los precargados.")) {
+            resetAuth();
           }
         });
       }
